@@ -3,8 +3,14 @@ name = "scizor"
 version = "0.1.0"
 edition = "2024"
 
+[workspace]                         
+members = ["examples/hello_network"]                   
+
+[workspace.dependencies]          
+bevy = "0.20.1"           
+
 [dependencies]
-bevy = "0.20.1"
+bevy = { workspace = true }    
 
 # dynamic_linking speeds up dev builds; ship with --no-default-features
 [features]
