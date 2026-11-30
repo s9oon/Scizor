@@ -5,6 +5,7 @@ edition = "2024"
 
 [dependencies]
 bevy = { workspace = true }
+lightyear = "0.31"
 
 [features]
 default = ["dev"]
