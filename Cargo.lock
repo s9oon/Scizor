@@ -3054,6 +3054,9 @@ dependencies = [
 [[package]]
 name = "hello_network"
 version = "0.1.0"
+dependencies = [
+ "bevy",
+]
 
 [[package]]
 name = "hermit-abi"
