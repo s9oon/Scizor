@@ -14,8 +14,8 @@ bevy = { workspace = true }
 
 # dynamic_linking speeds up dev builds; ship with --no-default-features
 [features]
-default = ["dynamic_linking"]
-dynamic_linking = ["bevy/dynamic_linking"]
+default = ["dev"]
+dev = ["bevy/dynamic_linking"]
 
 # Enable a small amount of optimization in the dev profile.
 [profile.dev]
