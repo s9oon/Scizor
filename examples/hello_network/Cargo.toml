@@ -5,7 +5,10 @@ edition = "2024"
 
 [dependencies]
 bevy = { workspace = true }
-lightyear = "0.31"
+lightyear = { version = "0.31", features = [
+    "interpolation",
+    "prediction",
+]
 
 [features]
 default = ["dev"]

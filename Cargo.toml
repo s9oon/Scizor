@@ -3,19 +3,19 @@ name = "scizor"
 version = "0.1.0"
 edition = "2024"
 
-[workspace]                         
-members = ["examples/hello_network"]                   
+[workspace]
+members = ["examples/hello_network"]
 
-[workspace.dependencies]          
-bevy = "0.20.1"           
+[workspace.dependencies]
+bevy = "0.20.1"
 
 [dependencies]
-bevy = { workspace = true }    
+bevy = { workspace = true }
 
 # dynamic_linking speeds up dev builds; ship with --no-default-features
 [features]
-default = ["dev"]
-dev = ["bevy/dynamic_linking"]
+default = ["dynamic_linking"]
+dynamic_linking = ["bevy/dynamic_linking"]
 
 # Enable a small amount of optimization in the dev profile.
 [profile.dev]
