@@ -3,13 +3,18 @@ name = "hello_network"
 version = "0.1.0"
 edition = "2024"
 
+
 [dependencies]
 bevy = { workspace = true }
-lightyear = { version = "0.31", features = [
-    "interpolation",
+lightyear = { version = "0.31.0", default-features = false, features = [
+    "std",
+    "replication",
     "prediction",
-]
+    "interpolation"
+] }
 
 [features]
 default = ["dev"]
-dev = ["bevy/dynamic_linking"]
+dev = ["bevy/dynamic_linking",]
+client = ["lightyear/client"]
+server = ["lightyear/server"]
