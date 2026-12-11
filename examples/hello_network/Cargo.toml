@@ -10,7 +10,19 @@ lightyear = { version = "0.31.0", default-features = false, features = [
     "std",
     "replication",
     "prediction",
-    "interpolation"
+    "interpolation",
+    "avian3d",
+    "leafwing",
+] }
+
+leafwing-input-manager = { version = "0.22.0", default-features = false, features = [
+    "keyboard",
+    "mouse",
+] }
+avian3d = { version = "0.8.0", default-features = false, features = [
+    "3d",
+    "parry-f32",
+    "parallel",
 ] }
 
 [features]
@@ -18,3 +30,11 @@ default = ["dev"]
 dev = ["bevy/dynamic_linking",]
 client = ["lightyear/client"]
 server = ["lightyear/server"]
+
+[[bin]]
+name = "client"
+required-features = ["client"]
+
+[[bin]]
+name = "server"
+required-features = ["server"]
