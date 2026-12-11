@@ -30,3 +30,11 @@ default = ["dev"]
 dev = ["bevy/dynamic_linking",]
 client = ["lightyear/client"]
 server = ["lightyear/server"]
+
+[[bin]]
+name = "client"
+required-features = ["client"]
+
+[[bin]]
+name = "server"
+required-features = ["server"]
