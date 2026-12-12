@@ -2,7 +2,6 @@
 
 use bevy::prelude::*;
 use leafwing_input_manager::prelude::*;
-use lightyear::prelude::*;
 use serde::{Deserialize, Serialize};
 
 #[derive(Actionlike, Clone, Copy, PartialEq, Eq, Hash, Debug, Reflect, Serialize, Deserialize)]
