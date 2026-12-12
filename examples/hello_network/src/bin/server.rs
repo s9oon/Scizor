@@ -56,7 +56,6 @@ fn handle_connected(
             // Physics body: rigid body, collider, velocity and spawn position.
             PlayerBody::new(spawn_point),
             ActionState::<PlayerAction>::default(),
-            //Position(Vec3::new(x, 3.0, z)), <- Todo
             Replicate::to_clients(NetworkTarget::All),
             // Other clients are interpolation, the alternative would be client prediction.
             // Meaning the sever forwards inputs, and each client proccesses off that.
