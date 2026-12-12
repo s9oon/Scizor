@@ -22,6 +22,25 @@ pub struct FloorBody {
     pub position: Position,
 }
 
+#[derive(Bundle)]
+pub struct PlayerBody {
+    pub rigid_body: RigidBody,
+    pub collider: Collider,
+    pub velocity: LinearVelocity,
+    pub position: Position,
+}
+
+impl PlayerBody {
+    pub fn new(position: Vec3) -> Self {
+        Self {
+            rigid_body: RigidBody::Dynamic,
+            collider: Collider::sphere(0.5),
+            velocity: LinearVelocity::default(),
+            position: Position::new(position),
+        }
+    }
+}
+
 impl FloorBody {
     pub fn new() -> Self {
         let h = FLOOR_HALF_EXTENTS;
