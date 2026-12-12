@@ -2,6 +2,7 @@
 use crate::protocol::PlayerAction;
 use avian3d::prelude::*;
 use bevy::prelude::*;
+use core::net::{IpAddr, Ipv4Addr, SocketAddr};
 use leafwing_input_manager::prelude::ActionState;
 
 /// Half-extents, not full size — avian's cuboid takes half of each axis.
@@ -14,6 +15,16 @@ pub const FIXED_TIMESTEP_HZ: f64 = 60.0;
 
 /// Top speed while holding a movement direction, in m/s.
 pub const PLAYER_SPEED: f32 = 6.0;
+
+/// Port the server binds to, and the port clients dial.
+pub const SERVER_PORT: u16 = 5000;
+/// Address the server binds to and clients connect to.
+pub const SERVER_ADDR: SocketAddr = SocketAddr::new(IpAddr::V4(Ipv4Addr::LOCALHOST), SERVER_PORT);
+
+/// Port a client binds its own socket to. Must differ per client on one machine.
+pub const CLIENT_PORT: u16 = 4000;
+/// Address a client binds its own socket to.
+pub const CLIENT_ADDR: SocketAddr = SocketAddr::new(IpAddr::V4(Ipv4Addr::LOCALHOST), CLIENT_PORT);
 
 #[derive(Bundle)]
 pub struct FloorBody {
