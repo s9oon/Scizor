@@ -12,3 +12,6 @@ pub enum PlayerAction {
 
 #[derive(Component, Serialize, Deserialize, Clone, Debug, PartialEq)]
 pub struct PlayerMarker;
+
+#[derive(Component, Serialize, Deserialize, Clone, Debug, PartialEq)]
+pub struct FloorMarker;
