@@ -1,7 +1,7 @@
 //use avian3d::prelude::*; <- Todo
 use bevy::prelude::*;
 use hello_network::protocol::{FloorMarker, PlayerAction, PlayerMarker};
-use hello_network::shared::FloorBody;
+use hello_network::shared::{FloorBody, PlayerBody};
 use lightyear::prelude::server::*;
 use lightyear::prelude::*;
 
@@ -44,10 +44,17 @@ fn handle_connected(
     let client_id = client_id.0;
     info!("Client connected with client-id {client_id:?}. Spawning character entity.");
 
+    // Place each player on a ring so they don't spawn inside each other.
+    let index = character_query.iter().count();
+    let angle = index as f32 * std::f32::consts::TAU / 8.0;
+    let spawn_point = Vec3::new(2.0 * angle.cos(), 2.0, 2.0 * angle.sin());
+
     // Spawns a Player when a new client connect
     let character = commands
         .spawn((
             Name::new("Player"),
+            // Physics body: rigid body, collider, velocity and spawn position.
+            PlayerBody::new(spawn_point),
             ActionState::<PlayerAction>::default(),
             //Position(Vec3::new(x, 3.0, z)), <- Todo
             Replicate::to_clients(NetworkTarget::All),
