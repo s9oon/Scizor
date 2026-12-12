@@ -1,11 +1,19 @@
 // shared.rs
+use crate::protocol::PlayerAction;
 use avian3d::prelude::*;
 use bevy::prelude::*;
+use leafwing_input_manager::prelude::ActionState;
 
 /// Half-extents, not full size — avian's cuboid takes half of each axis.
 pub const FLOOR_HALF_EXTENTS: Vec3 = Vec3::new(50.0, 0.5, 50.0);
 /// Centre, chosen so the top surface sits at y = 0.
 pub const FLOOR_CENTER: Vec3 = Vec3::new(0.0, -0.5, 0.0);
+
+/// Server tick rate — must match on both peers or prediction drifts.
+pub const FIXED_TIMESTEP_HZ: f64 = 60.0;
+
+/// Top speed while holding a movement direction, in m/s.
+pub const PLAYER_SPEED: f32 = 6.0;
 
 #[derive(Bundle)]
 pub struct FloorBody {
@@ -23,4 +31,23 @@ impl FloorBody {
             position: Position::new(FLOOR_CENTER),
         }
     }
+}
+
+/// Converts player input into horizontal velocity.
+pub fn apply_player_action(
+    action: &ActionState<PlayerAction>,
+    velocity: &mut LinearVelocity,
+    speed: f32,
+) {
+    // AI: The function was written by ai because I don't know vector math T_T
+
+    // Get directional input (left/right, forward/back).
+    let input = action.axis_pair(&PlayerAction::Move);
+
+    // Prevent diagonal movement from being faster.
+    let direction = input.clamp_length_max(1.0);
+
+    // Bevy forward is -Z.
+    velocity.0.x = direction.x * speed;
+    velocity.0.z = -direction.y * speed;
 }
