@@ -1,5 +1,17 @@
-use hello_network::protocol::PlayerMarker;
-use lightyear::connection::client::Connected;
+//use avian3d::prelude::*; <- Todo
+use bevy::prelude::*;
+use hello_network::protocol::{PlayerAction, PlayerMarker};
+use lightyear::prelude::server::*;
+use lightyear::prelude::*;
+
+#[derive(Clone)]
+pub struct ServerPlugin;
+
+impl Plugin for ServerPlugin {
+    fn build(&self, app: &mut App) {
+        app.add_observer(handle_connected);
+    }
+}
 
 pub(crate) fn handle_connected(
     trigger: On<Add<Connected>>,
@@ -19,7 +31,7 @@ pub(crate) fn handle_connected(
         .spawn((
             Name::new("Player"),
             ActionState::<PlayerAction>::default(),
-            Position(Vec3::new(x, 3.0, z)),
+            //Position(Vec3::new(x, 3.0, z)), <- Todo
             Replicate::to_clients(NetworkTarget::All),
             // Other clients are interpolation, the alternative would be client prediction.
             // Meaning the sever forwards inputs, and each client proccesses off that.
@@ -34,7 +46,7 @@ pub(crate) fn handle_connected(
         ))
         .id();
 
-    todo!()
+    info!("Created entity {character:?} for client {client_id:?}");
 }
 
 fn main() {}
