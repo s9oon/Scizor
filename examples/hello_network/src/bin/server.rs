@@ -1,6 +1,6 @@
 //use avian3d::prelude::*; <- Todo
 use bevy::prelude::*;
-use hello_network::protocol::{PlayerAction, PlayerMarker};
+use hello_network::protocol::{FloorMarker, PlayerAction, PlayerMarker};
 use hello_network::shared::FloorBody;
 use lightyear::prelude::server::*;
 use lightyear::prelude::*;
@@ -16,7 +16,11 @@ impl Plugin for ServerPlugin {
 }
 
 fn setup(mut commands: Commands) {
-    commands.spawn(FloorBody::new());
+    commands.spawn((
+        FloorBody::new(),
+        FloorMarker,
+        Replicate::to_clients(NetworkTarget::All),
+    ));
 }
 
 pub(crate) fn handle_connected(
