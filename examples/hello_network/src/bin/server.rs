@@ -23,7 +23,15 @@ fn setup(mut commands: Commands) {
     ));
 }
 
-pub(crate) fn handle_connected(
+fn handle_player_actions(
+    mut query: Query<(&ActionState<PlayerAction>, &mut LinearVelocity), With<PlayerMarker>>,
+) {
+    for (action, mut velocity) in &mut query {
+        apply_player_action(action, &mut velocity, PLAYER_SPEED);
+    }
+}
+
+fn handle_connected(
     trigger: On<Add<Connected>>,
     query: Query<&RemoteId, With<ClientOf>>,
     mut commands: Commands,
@@ -45,7 +53,7 @@ pub(crate) fn handle_connected(
             Replicate::to_clients(NetworkTarget::All),
             // Other clients are interpolation, the alternative would be client prediction.
             // Meaning the sever forwards inputs, and each client proccesses off that.
-            Interpolate::to_clients(NetworkTarget::All),
+            InterpolationTarget::to_clients(NetworkTarget::All),
             // The connected client controls the spawned player
             ControlledBy {
                 owner: trigger.entity,
