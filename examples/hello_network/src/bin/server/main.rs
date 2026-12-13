@@ -1,13 +1,13 @@
 //! Server binary: networking setup, player spawning and authoritative movement.
 
-mod connection;
+//mod connection; Not implemented
 
 use avian3d::prelude::*;
 use bevy::prelude::*;
 use core::time::Duration;
 use hello_network::protocol::{FloorMarker, PlayerAction, PlayerMarker, ProtocolPlugin};
 use hello_network::shared::{
-    apply_player_action, FloorBody, PlayerBody, FIXED_TIMESTEP_HZ, PLAYER_SPEED,
+    FIXED_TIMESTEP_HZ, FloorBody, PLAYER_SPEED, PlayerBody, apply_player_action,
 };
 use lightyear::avian3d::LightyearAvianPlugin;
 use lightyear::prelude::server::*;
@@ -82,23 +82,5 @@ fn handle_connected(
 }
 
 fn main() {
-    let mut app = App::new();
-
-    app.add_plugins(DefaultPlugins);
-    // Lightyear's avian integration replaces these two avian plugins.
-    app.add_plugins(
-        PhysicsPlugins::default()
-            .build()
-            .disable::<PhysicsTransformPlugin>()
-            .disable::<PhysicsInterpolationPlugin>(),
-    );
-    app.add_plugins(ServerPlugins {
-        tick_duration: Duration::from_secs_f64(1.0 / FIXED_TIMESTEP_HZ),
-    });
-    // Protocol registration must come after the networking plugins.
-    app.add_plugins(ProtocolPlugin);
-    app.add_plugins(LightyearAvianPlugin::default());
-    app.add_plugins(ServerPlugin);
-
-    app.run();
+    // TODO
 }
