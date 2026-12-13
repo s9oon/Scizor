@@ -1,6 +1,6 @@
 //! Server binary: networking setup, player spawning and authoritative movement.
 
-//mod connection; Not implemented
+//mod connection; <- Not implemented
 
 use avian3d::prelude::*;
 use bevy::prelude::*;
