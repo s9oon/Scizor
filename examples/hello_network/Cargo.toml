@@ -15,7 +15,6 @@ lightyear = { version = "0.31.0", default-features = false, features = [
     "leafwing",
     "udp",
     "netcode",
-    "raw_connection",
 ] }
 
 leafwing-input-manager = { version = "0.22.0", default-features = false, features = [
@@ -30,6 +29,11 @@ avian3d = { version = "0.8.0", default-features = false, features = [
 ] }
 
 serde = { version = "1", features = ["derive"] }
+
+# Token issuer: a tiny TCP listener, run on the bevy task pool.
+tokio = { version = "1", features = ["net", "io-util"] }
+async-compat = "0.2"
+rand = "0.10"
 
 [features]
 default = ["dev"]
