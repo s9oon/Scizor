@@ -15,7 +15,6 @@ lightyear = { version = "0.31.0", default-features = false, features = [
     "leafwing",
     "udp",
     "netcode",
-    "raw_connection",
 ] }
 
 leafwing-input-manager = { version = "0.22.0", default-features = false, features = [
@@ -31,11 +30,17 @@ avian3d = { version = "0.8.0", default-features = false, features = [
 
 serde = { version = "1", features = ["derive"] }
 
+# Only used by the server's token issuer (src/bin/server/connection.rs),
+# so they are pulled in by the `server` feature rather than always compiled.
+tokio = { version = "1", features = ["net", "io-util"], optional = true }
+async-compat = { version = "0.2", optional = true }
+rand = { version = "0.10", optional = true }
+
 [features]
 default = ["dev"]
 dev = ["bevy/dynamic_linking",]
 client = ["lightyear/client"]
-server = ["lightyear/server"]
+server = ["lightyear/server", "dep:tokio", "dep:async-compat", "dep:rand"]
 
 [[bin]]
 name = "client"

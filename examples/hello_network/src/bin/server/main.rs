@@ -1,6 +1,6 @@
 //! Server binary: networking setup, player spawning and authoritative movement.
 
-//mod connection; Not implemented
+mod connection;
 
 use avian3d::prelude::*;
 use bevy::prelude::*;
@@ -9,7 +9,8 @@ use hello_network::protocol::{FloorMarker, PlayerAction, PlayerMarker, ProtocolP
 use hello_network::shared::{
     FIXED_TIMESTEP_HZ, FloorBody, PLAYER_SPEED, PlayerBody, apply_player_action,
 };
-use lightyear::avian3d::LightyearAvianPlugin;
+use lightyear::avian3d::prelude::LightyearAvianPlugin;
+use leafwing_input_manager::prelude::ActionState;
 use lightyear::prelude::server::*;
 use lightyear::prelude::*;
 
@@ -17,7 +18,7 @@ pub struct ServerPlugin;
 
 impl Plugin for ServerPlugin {
     fn build(&self, app: &mut App) {
-        app.add_systems(Startup, (connection::start_server, setup_floor));
+        app.add_systems(Startup, setup_floor);
         app.add_systems(FixedUpdate, handle_player_actions);
         app.add_observer(handle_connected);
     }
@@ -82,5 +83,24 @@ fn handle_connected(
 }
 
 fn main() {
-    // TODO
+    let mut app = App::new();
+
+    app.add_plugins(DefaultPlugins);
+    // Lightyear's avian integration replaces these two avian plugins.
+    app.add_plugins(
+        PhysicsPlugins::default()
+            .build()
+            .disable::<PhysicsTransformPlugin>()
+            .disable::<PhysicsInterpolationPlugin>(),
+    );
+    app.add_plugins(ServerPlugins {
+        tick_duration: Duration::from_secs_f64(1.0 / FIXED_TIMESTEP_HZ),
+    });
+    // Protocol registration must come after the networking plugins.
+    app.add_plugins(ProtocolPlugin);
+    app.add_plugins(LightyearAvianPlugin::default());
+    app.add_plugins(connection::ConnectionPlugin);
+    app.add_plugins(ServerPlugin);
+
+    app.run();
 }
