@@ -4,6 +4,7 @@ use avian3d::prelude::*;
 use bevy::prelude::*;
 use core::net::{IpAddr, Ipv4Addr, SocketAddr};
 use leafwing_input_manager::prelude::ActionState;
+use lightyear::netcode::PRIVATE_KEY_BYTES;
 
 /// Half-extents, not full size — avian's cuboid takes half of each axis.
 pub const FLOOR_HALF_EXTENTS: Vec3 = Vec3::new(50.0, 0.5, 50.0);
@@ -25,6 +26,17 @@ pub const SERVER_ADDR: SocketAddr = SocketAddr::new(IpAddr::V4(Ipv4Addr::LOCALHO
 pub const CLIENT_PORT: u16 = 4000;
 /// Address a client binds its own socket to.
 pub const CLIENT_ADDR: SocketAddr = SocketAddr::new(IpAddr::V4(Ipv4Addr::LOCALHOST), CLIENT_PORT);
+
+/// Port the token issuer (auth backend) listens on.
+pub const AUTH_PORT: u16 = 5001;
+/// Address clients request a `ConnectToken` from.
+pub const AUTH_ADDR: SocketAddr = SocketAddr::new(IpAddr::V4(Ipv4Addr::LOCALHOST), AUTH_PORT);
+
+/// Netcode protocol id — must match on both peers.
+pub const PROTOCOL_ID: u64 = 0;
+/// Netcode private key — DEV ONLY. Shipping it in a client build lets anyone
+/// mint a token for any client id. Both peers must use the same value.
+pub const PRIVATE_KEY: [u8; PRIVATE_KEY_BYTES] = [0; PRIVATE_KEY_BYTES];
 
 #[derive(Bundle)]
 pub struct FloorBody {
