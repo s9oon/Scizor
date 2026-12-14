@@ -17,7 +17,7 @@ pub struct ServerPlugin;
 
 impl Plugin for ServerPlugin {
     fn build(&self, app: &mut App) {
-        app.add_systems(Startup, (connection::start_server, setup_floor));
+        //app.add_systems(Startup, (connection::start_server, setup_floor));
         app.add_systems(FixedUpdate, handle_player_actions);
         app.add_observer(handle_connected);
     }
