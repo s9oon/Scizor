@@ -3,6 +3,7 @@
 mod connection;
 
 use avian3d::prelude::*;
+use bevy::log::LogPlugin;
 use bevy::prelude::*;
 use core::time::Duration;
 use hello_network::protocol::{FloorMarker, PlayerAction, PlayerMarker, ProtocolPlugin};
@@ -85,7 +86,12 @@ fn handle_connected(
 fn main() {
     let mut app = App::new();
 
-    app.add_plugins(DefaultPlugins);
+    // Headless server: no window, no renderer. When renderer.rs lands, gate
+    // DefaultPlugins behind a feature and add it here instead.
+    app.add_plugins(MinimalPlugins);
+    app.add_plugins(LogPlugin::default());
+    app.add_plugins(TransformPlugin);
+
     // Lightyear's avian integration replaces these two avian plugins.
     app.add_plugins(
         PhysicsPlugins::default()
