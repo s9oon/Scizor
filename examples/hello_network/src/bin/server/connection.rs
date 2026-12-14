@@ -9,12 +9,19 @@
 use async_compat::Compat;
 use bevy::prelude::*;
 use bevy::tasks::IoTaskPool;
-use hello_network::shared::{AUTH_ADDR, PRIVATE_KEY, PROTOCOL_ID, SERVER_ADDR};
+use hello_network::shared::{AUTH_ADDR, PROTOCOL_ID, SERVER_ADDR};
 use lightyear::netcode::ConnectToken;
 use lightyear::netcode::server_plugin::{NetcodeConfig, NetcodeServer};
 use lightyear::prelude::*;
 use lightyear::prelude::server::*;
 use tokio::io::AsyncWriteExt;
+
+/// Netcode private key: signs every `ConnectToken`.
+///
+/// Server-only — it must never be linked into a client build, which is why it
+/// lives here and not in `shared.rs`. DEV VALUE; replace with a secret read
+/// from the environment before deploying anywhere real.
+const PRIVATE_KEY: [u8; PRIVATE_KEY_BYTES] = [0; PRIVATE_KEY_BYTES];
 
 pub struct ConnectionPlugin;
 
