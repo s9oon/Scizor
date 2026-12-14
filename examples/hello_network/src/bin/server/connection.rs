@@ -12,6 +12,7 @@ use bevy::tasks::IoTaskPool;
 use hello_network::shared::{AUTH_ADDR, PROTOCOL_ID, SERVER_ADDR};
 use lightyear::netcode::ConnectToken;
 use lightyear::netcode::server_plugin::{NetcodeConfig, NetcodeServer};
+use lightyear::netcode::PRIVATE_KEY_BYTES;
 use lightyear::prelude::*;
 use lightyear::prelude::server::*;
 use tokio::io::AsyncWriteExt;
