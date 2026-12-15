@@ -28,5 +28,7 @@ Meant to handle creating new tokens and doing the client–server connection.
 
 ### `backend/`
 
-A HTTPS server that uses the Agones Rust SDK to issue new game servers and mint
+A HTTPS server that uses the gRPC to issue new game servers and mint
 the connection token, and exchange it to the client.
+
+To talk to agones, refer to https://github.com/aws-solutions-library-samples/guidance-for-game-server-hosting-using-agones-and-open-match-on-amazon-eks
