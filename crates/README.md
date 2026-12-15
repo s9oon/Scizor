@@ -1,47 +1,32 @@
 # Connection pipeline
 
-> **Status:** planned. The flow below is the target; the crates under this directory are the pieces being built for it.
-
-Joining a match has two halves: an **HTTPS request** that reserves a server and issues a token, then a **UDP connection** that uses that token to play.
-
-## Flow
+> TODO: a pipeline that does this.
 
 ```
-Client
-  │  1. POST /join  (HTTPS, player identity)
-  ▼
-Backend ──► 2. AllocateGameServer ──► Agones Allocator
-  │        ◄── 3. GameServer { address, port }
-  │  4. mint ConnectToken(server = address, client = player)
-  │
-  │  5. 200 { server_addr, token }
-  ▼
-Client
-  │  6. UDP + token
-  ▼
-Game server (lightyear)
+Client ──TLS──► Backend
+                  │
+                  │ uses the Agones Rust SDK to create a new server,
+                  │ then mints a new token
+                  ▼
+                Token sent back to Client
+                  │
+                  ▼
+Client uses the token to authorize a UDP connection
+to the newly created server
 ```
 
-1. **Join** — the client asks the backend for a match, presenting its player identity.
-2. **Allocate** — the backend reserves a `GameServer` through the Agones Allocator.
-3. **Discover** — the allocator returns the reserved server's address and ports.
-4. **Mint** — the backend creates a `ConnectToken` for *that* address, with `client_id` set to the player's id.
-5. **Respond** — the backend returns `{ server_addr, token }`.
-6. **Connect** — the client opens a UDP netcode connection to `server_addr`, authorising with the token.
-
-The order matters: the token embeds the server address, so it can only be minted **after** allocation.
+1. Client → TLS → Backend
+2. Backend uses the Agones Rust SDK to create a new server, then mints a new token
+3. Token gets sent back to Client
+4. Client uses the token to authorize a UDP connection to the newly created server
 
 ## Crates
 
-| Crate | Role |
-|---|---|
-| `lightyear_auth/` | Connection layer. Client side: obtain a token and open the netcode connection. Server side: run the netcode endpoint and validate tokens. |
-| `backend/` | HTTPS service. Authenticates the player, allocates a `GameServer` via the Agones Rust SDK, mints the `ConnectToken`, returns `{ server_addr, token }`. |
+### `lightyear_auth/`
 
-## Design notes
+Meant to handle creating new tokens and doing the client–server connection.
 
-- **One connection per match.** A match is one `GameServer` with one address; the address is fixed for its lifetime and different for the next match. The client starts a new connection (and a new token) per match.
-- **The client never talks to Agones.** It only ever sees `{ server_addr, token }` from the backend.
-- **`client_id` is the player id.** The server's `RemoteId` then maps directly to a player record.
-- **The private key lives only on trusted servers.** The backend holds it to mint tokens, and each game server holds it to validate them. Clients never hold it.
-- **Local development** replaces the allocator and token issuer with stubs: a fixed address and a dev token, same client code path.
+### `backend/`
+
+A HTTPS server that uses the Agones Rust SDK to issue new game servers and mint
+the connection token, and exchange it to the client.
