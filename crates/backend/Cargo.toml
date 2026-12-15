@@ -5,6 +5,7 @@ edition = "2024"
 
 [dependencies]
 agones = "1.62.0"
+axum = "0.8"
 
 [dependencies.tokio]
 version = "1.6"
