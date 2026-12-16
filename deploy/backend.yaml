@@ -1,0 +1,78 @@
+# Backend: serves /join, calls the Agones Allocator, mints ConnectTokens.
+#
+# Before applying:
+#   - point `image:` at your registry
+#   - the `allocator-tls-ca` Secret lives in agones-system; copy it into this
+#     namespace first:
+#       kubectl get secret allocator-tls-ca -n agones-system -o yaml \
+#         | sed 's/namespace: agones-system/namespace: default/' \
+#         | kubectl apply -f -
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: default
+  labels:
+    app: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+        - name: backend
+          image: registry/scizor-backend:latest
+          ports:
+            - name: http
+              containerPort: 3000
+          env:
+            # Origin only — the code appends /gameserverallocation.
+            - name: AGONES_ALLOCATOR_URL
+              value: "https://agones-allocator.agones-system.svc.cluster.local"
+            - name: AGONES_ALLOCATOR_CLIENT_CERT
+              value: /certs-client/tls.crt
+            - name: AGONES_ALLOCATOR_CLIENT_KEY
+              value: /certs-client/tls.key
+            - name: AGONES_ALLOCATOR_CA
+              value: /certs-ca/tls-ca.crt
+          volumeMounts:
+            - name: allocator-client
+              mountPath: /certs-client
+              readOnly: true
+            - name: allocator-ca
+              mountPath: /certs-ca
+              readOnly: true
+          # Currently the backend only serves GET /; switch this to /health
+          # once that route exists.
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+      volumes:
+        # Created by the Agones Helm chart in the game namespace.
+        - name: allocator-client
+          secret:
+            secretName: allocator-client.default
+        # Copy of the agones-system secret (see the note at the top).
+        - name: allocator-ca
+          secret:
+            secretName: allocator-tls-ca
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend
+  namespace: default
+spec:
+  selector:
+    app: backend
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
