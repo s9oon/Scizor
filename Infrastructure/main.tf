@@ -1,8 +1,6 @@
-
 provider "helm" {
   kubernetes = {
-    # TODO: Cluster connection details
-    # TODO: Authentication
+    config_path = var.kubeconfig_path
   }
 }
 
@@ -30,4 +28,22 @@ resource "helm_release" "open_match" {
 
   timeout = 600
   wait    = true
+}
+
+resource "helm_release" "cert_manager" {
+  name             = "cert-manager"
+  repository       = "https://charts.jetstack.io"
+  chart            = "cert-manager"
+  version          = "v1.19.0"
+  namespace        = "cert-manager"
+  create_namespace = true
+  wait             = true
+  timeout          = 600
+
+  set = [
+    {
+      name  = "crds.enabled"
+      value = "true"
+    }
+  ]
 }
