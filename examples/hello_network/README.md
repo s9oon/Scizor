@@ -1,1 +1,0 @@
-This is a networking example using Lightyear.
